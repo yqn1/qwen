@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechVision Solutions | Innovative Software Development</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -29,6 +29,36 @@
             line-height: 1.6;
             color: var(--text-primary);
             overflow-x: hidden;
+        }
+
+        /* Arabic Font */
+        body[dir="rtl"] {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Language Toggle Button */
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(37, 99, 235, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .lang-toggle:hover {
+            background: rgba(37, 99, 235, 0.2);
+        }
+
+        .lang-toggle img {
+            width: 20px;
+            height: 20px;
+            border-radius: 2px;
         }
 
         /* Navigation */
@@ -78,6 +108,35 @@
             list-style: none;
             gap: 2rem;
             align-items: center;
+        }
+
+        /* RTL Support */
+        body[dir="rtl"] .nav-links {
+            gap: 2rem;
+        }
+
+        body[dir="rtl"] .hero-container,
+        body[dir="rtl"] .about-container {
+            direction: rtl;
+        }
+
+        body[dir="rtl"] .features-list li::before {
+            margin-left: 0.75rem;
+        }
+
+        body[dir="rtl"] .floating-card.card-1 {
+            left: auto;
+            right: -10%;
+        }
+
+        body[dir="rtl"] .floating-card.card-2 {
+            right: auto;
+            left: -5%;
+        }
+
+        body[dir="rtl"] .experience-badge {
+            right: auto;
+            left: -20px;
         }
 
         .nav-links a {
@@ -730,12 +789,16 @@
                 TechVision
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
-                <li><a href="#contact" class="btn-primary">Get Started</a></li>
+                <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                <li><a href="#services" data-i18n="nav_services">Services</a></li>
+                <li><a href="#about" data-i18n="nav_about">About</a></li>
+                <li><a href="#testimonials" data-i18n="nav_testimonials">Testimonials</a></li>
+                <li><a href="#contact" class="btn-primary" data-i18n="nav_cta">Get Started</a></li>
             </ul>
+            <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                <span id="currentLangIcon">🇺🇸</span>
+                <span id="currentLangText">EN</span>
+            </button>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
                 <span></span>
                 <span></span>
@@ -748,22 +811,22 @@
     <section class="hero" id="home">
         <div class="hero-container">
             <div class="hero-content">
-                <h1>Building the <span>Future</span> of Digital Innovation</h1>
-                <p>We craft cutting-edge software solutions that transform businesses and drive growth. From enterprise applications to mobile apps, we bring your vision to life.</p>
+                <h1 data-i18n="hero_title">Building the <span>Future</span> of Digital Innovation</h1>
+                <p data-i18n="hero_desc">We craft cutting-edge software solutions that transform businesses and drive growth. From enterprise applications to mobile apps, we bring your vision to life.</p>
                 <div class="hero-buttons">
-                    <a href="#contact" class="btn-primary">Start Your Project</a>
-                    <a href="#services" class="btn-secondary">Explore Services</a>
+                    <a href="#contact" class="btn-primary" data-i18n="hero_cta_primary">Start Your Project</a>
+                    <a href="#services" class="btn-secondary" data-i18n="hero_cta_secondary">Explore Services</a>
                 </div>
             </div>
             <div class="hero-image">
                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Team collaboration">
                 <div class="floating-card card-1">
                     <strong>🚀</strong>
-                    <p>Fast Delivery</p>
+                    <p data-i18n="card_fast">Fast Delivery</p>
                 </div>
                 <div class="floating-card card-2">
                     <strong>⭐</strong>
-                    <p>5-Star Rated</p>
+                    <p data-i18n="card_rated">5-Star Rated</p>
                 </div>
             </div>
         </div>
@@ -774,19 +837,19 @@
         <div class="stats-container">
             <div class="stat-item">
                 <h3>500+</h3>
-                <p>Projects Delivered</p>
+                <p data-i18n="stat_projects">Projects Delivered</p>
             </div>
             <div class="stat-item">
                 <h3>50+</h3>
-                <p>Expert Developers</p>
+                <p data-i18n="stat_developers">Expert Developers</p>
             </div>
             <div class="stat-item">
                 <h3>10+</h3>
-                <p>Years Experience</p>
+                <p data-i18n="stat_years">Years Experience</p>
             </div>
             <div class="stat-item">
                 <h3>98%</h3>
-                <p>Client Satisfaction</p>
+                <p data-i18n="stat_satisfaction">Client Satisfaction</p>
             </div>
         </div>
     </section>
@@ -794,40 +857,40 @@
     <!-- Services Section -->
     <section class="services" id="services">
         <div class="section-header">
-            <span class="section-tag">Our Services</span>
-            <h2>Comprehensive Software Solutions</h2>
-            <p>We offer end-to-end software development services tailored to your business needs</p>
+            <span class="section-tag" data-i18n="services_tag">Our Services</span>
+            <h2 data-i18n="services_title">Comprehensive Software Solutions</h2>
+            <p data-i18n="services_desc">We offer end-to-end software development services tailored to your business needs</p>
         </div>
         <div class="services-grid">
             <div class="service-card">
                 <div class="service-icon">💻</div>
-                <h3>Web Development</h3>
-                <p>Custom web applications built with modern technologies like React, Angular, and Node.js for scalable performance.</p>
+                <h3 data-i18n="service_web_title">Web Development</h3>
+                <p data-i18n="service_web_desc">Custom web applications built with modern technologies like React, Angular, and Node.js for scalable performance.</p>
             </div>
             <div class="service-card">
                 <div class="service-icon">📱</div>
-                <h3>Mobile Apps</h3>
-                <p>Native and cross-platform mobile applications for iOS and Android that deliver exceptional user experiences.</p>
+                <h3 data-i18n="service_mobile_title">Mobile Apps</h3>
+                <p data-i18n="service_mobile_desc">Native and cross-platform mobile applications for iOS and Android that deliver exceptional user experiences.</p>
             </div>
             <div class="service-card">
                 <div class="service-icon">☁️</div>
-                <h3>Cloud Solutions</h3>
-                <p>Cloud migration, infrastructure setup, and management on AWS, Azure, and Google Cloud Platform.</p>
+                <h3 data-i18n="service_cloud_title">Cloud Solutions</h3>
+                <p data-i18n="service_cloud_desc">Cloud migration, infrastructure setup, and management on AWS, Azure, and Google Cloud Platform.</p>
             </div>
             <div class="service-card">
                 <div class="service-icon">🔧</div>
-                <h3>API Development</h3>
-                <p>RESTful and GraphQL API design and development for seamless integration between systems.</p>
+                <h3 data-i18n="service_api_title">API Development</h3>
+                <p data-i18n="service_api_desc">RESTful and GraphQL API design and development for seamless integration between systems.</p>
             </div>
             <div class="service-card">
                 <div class="service-icon">🛡️</div>
-                <h3>Cybersecurity</h3>
-                <p>Security audits, penetration testing, and implementation of robust security measures to protect your assets.</p>
+                <h3 data-i18n="service_security_title">Cybersecurity</h3>
+                <p data-i18n="service_security_desc">Security audits, penetration testing, and implementation of robust security measures to protect your assets.</p>
             </div>
             <div class="service-card">
                 <div class="service-icon">🤖</div>
-                <h3>AI & Machine Learning</h3>
-                <p>Intelligent solutions powered by AI and ML to automate processes and gain valuable insights from data.</p>
+                <h3 data-i18n="service_ai_title">AI & Machine Learning</h3>
+                <p data-i18n="service_ai_desc">Intelligent solutions powered by AI and ML to automate processes and gain valuable insights from data.</p>
             </div>
         </div>
     </section>
@@ -839,22 +902,22 @@
                 <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop" alt="Our team">
                 <div class="experience-badge">
                     <h4>10+</h4>
-                    <p>Years of Excellence</p>
+                    <p data-i18n="about_badge">Years of Excellence</p>
                 </div>
             </div>
             <div class="about-content">
-                <span class="section-tag">About Us</span>
-                <h2>Your Trusted Technology Partner</h2>
-                <p>Founded in 2014, TechVision Solutions has grown from a small startup to a leading software development company serving clients worldwide.</p>
-                <p>Our team of passionate engineers, designers, and strategists work collaboratively to deliver innovative solutions that drive business growth and digital transformation.</p>
+                <span class="section-tag" data-i18n="about_tag">About Us</span>
+                <h2 data-i18n="about_title">Your Trusted Technology Partner</h2>
+                <p data-i18n="about_p1">Founded in 2014, TechVision Solutions has grown from a small startup to a leading software development company serving clients worldwide.</p>
+                <p data-i18n="about_p2">Our team of passionate engineers, designers, and strategists work collaboratively to deliver innovative solutions that drive business growth and digital transformation.</p>
                 <ul class="features-list">
-                    <li>Agile Development Methodology</li>
-                    <li>Dedicated Project Managers</li>
-                    <li>24/7 Support & Maintenance</li>
-                    <li>Transparent Communication</li>
-                    <li>Quality Assurance Testing</li>
+                    <li data-i18n="feature_1">Agile Development Methodology</li>
+                    <li data-i18n="feature_2">Dedicated Project Managers</li>
+                    <li data-i18n="feature_3">24/7 Support & Maintenance</li>
+                    <li data-i18n="feature_4">Transparent Communication</li>
+                    <li data-i18n="feature_5">Quality Assurance Testing</li>
                 </ul>
-                <a href="#contact" class="btn-primary">Learn More About Us</a>
+                <a href="#contact" class="btn-primary" data-i18n="about_cta">Learn More About Us</a>
             </div>
         </div>
     </section>
@@ -862,41 +925,41 @@
     <!-- Testimonials Section -->
     <section class="testimonials" id="testimonials">
         <div class="section-header">
-            <span class="section-tag">Testimonials</span>
-            <h2>What Our Clients Say</h2>
-            <p>Don't just take our word for it - hear from some of our satisfied clients</p>
+            <span class="section-tag" data-i18n="testimonials_tag">Testimonials</span>
+            <h2 data-i18n="testimonials_title">What Our Clients Say</h2>
+            <p data-i18n="testimonials_desc">Don't just take our word for it - hear from some of our satisfied clients</p>
         </div>
         <div class="testimonials-grid">
             <div class="testimonial-card">
                 <div class="testimonial-stars">★★★★★</div>
-                <blockquote>"TechVision transformed our legacy system into a modern, scalable platform. Their team's expertise and dedication exceeded our expectations."</blockquote>
+                <blockquote data-i18n="testimonial_1">"TechVision transformed our legacy system into a modern, scalable platform. Their team's expertise and dedication exceeded our expectations."</blockquote>
                 <div class="testimonial-author">
                     <div class="author-avatar">JD</div>
                     <div class="author-info">
-                        <h4>John Davidson</h4>
-                        <p>CEO, FinanceFlow</p>
+                        <h4 data-i18n="client_1_name">John Davidson</h4>
+                        <p data-i18n="client_1_role">CEO, FinanceFlow</p>
                     </div>
                 </div>
             </div>
             <div class="testimonial-card">
                 <div class="testimonial-stars">★★★★★</div>
-                <blockquote>"The mobile app they developed for us has received outstanding feedback from our users. Professional team and excellent communication throughout."</blockquote>
+                <blockquote data-i18n="testimonial_2">"The mobile app they developed for us has received outstanding feedback from our users. Professional team and excellent communication throughout."</blockquote>
                 <div class="testimonial-author">
                     <div class="author-avatar">SM</div>
                     <div class="author-info">
-                        <h4>Sarah Mitchell</h4>
-                        <p>CTO, HealthTech Inc</p>
+                        <h4 data-i18n="client_2_name">Sarah Mitchell</h4>
+                        <p data-i18n="client_2_role">CTO, HealthTech Inc</p>
                     </div>
                 </div>
             </div>
             <div class="testimonial-card">
                 <div class="testimonial-stars">★★★★★</div>
-                <blockquote>"Their cloud migration service saved us 40% on infrastructure costs while improving performance. Highly recommend their expertise!"</blockquote>
+                <blockquote data-i18n="testimonial_3">"Their cloud migration service saved us 40% on infrastructure costs while improving performance. Highly recommend their expertise!"</blockquote>
                 <div class="testimonial-author">
                     <div class="author-avatar">MR</div>
                     <div class="author-info">
-                        <h4>Michael Roberts</h4>
-                        <p>Director, RetailMax</p>
+                        <h4 data-i18n="client_3_name">Michael Roberts</h4>
+                        <p data-i18n="client_3_role">Director, RetailMax</p>
                     </div>
                 </div>
             </div>
@@ -906,9 +969,9 @@
     <!-- CTA Section -->
     <section class="cta" id="contact">
         <div class="cta-container">
-            <h2>Ready to Start Your Project?</h2>
-            <p>Let's discuss how we can help bring your ideas to life with cutting-edge technology solutions.</p>
-            <a href="mailto:hello@techvision.com" class="btn-primary">Get a Free Consultation</a>
+            <h2 data-i18n="cta_title">Ready to Start Your Project?</h2>
+            <p data-i18n="cta_desc">Let's discuss how we can help bring your ideas to life with cutting-edge technology solutions.</p>
+            <a href="mailto:hello@techvision.com" class="btn-primary" data-i18n="cta_button">Get a Free Consultation</a>
         </div>
     </section>
 
@@ -920,7 +983,7 @@
                     <div class="logo-icon">TV</div>
                     TechVision
                 </a>
-                <p>Empowering businesses through innovative software solutions since 2014. Your success is our mission.</p>
+                <p data-i18n="footer_brand">Empowering businesses through innovative software solutions since 2014. Your success is our mission.</p>
                 <div class="social-links">
                     <a href="#" aria-label="LinkedIn">in</a>
                     <a href="#" aria-label="Twitter">𝕏</a>
@@ -929,46 +992,246 @@
                 </div>
             </div>
             <div class="footer-links">
-                <h4>Services</h4>
+                <h4 data-i18n="footer_services">Services</h4>
                 <ul>
-                    <li><a href="#">Web Development</a></li>
-                    <li><a href="#">Mobile Apps</a></li>
-                    <li><a href="#">Cloud Solutions</a></li>
-                    <li><a href="#">API Development</a></li>
-                    <li><a href="#">Cybersecurity</a></li>
+                    <li><a href="#" data-i18n="service_web_title">Web Development</a></li>
+                    <li><a href="#" data-i18n="service_mobile_title">Mobile Apps</a></li>
+                    <li><a href="#" data-i18n="service_cloud_title">Cloud Solutions</a></li>
+                    <li><a href="#" data-i18n="service_api_title">API Development</a></li>
+                    <li><a href="#" data-i18n="service_security_title">Cybersecurity</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <h4>Company</h4>
+                <h4 data-i18n="footer_company">Company</h4>
                 <ul>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Press Kit</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="#" data-i18n="footer_careers">Careers</a></li>
+                    <li><a href="#" data-i18n="footer_blog">Blog</a></li>
+                    <li><a href="#" data-i18n="footer_press">Press Kit</a></li>
+                    <li><a href="#contact" data-i18n="footer_contact">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <h4>Contact</h4>
+                <h4 data-i18n="footer_contact_title">Contact</h4>
                 <ul>
                     <li><a href="mailto:hello@techvision.com">hello@techvision.com</a></li>
                     <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
-                    <li><a href="#">123 Tech Street</a></li>
-                    <li><a href="#">San Francisco, CA</a></li>
+                    <li><a href="#" data-i18n="footer_address1">123 Tech Street</a></li>
+                    <li><a href="#" data-i18n="footer_address2">San Francisco, CA</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 TechVision Solutions. All rights reserved.</p>
+            <p data-i18n="footer_copyright">&copy; 2024 TechVision Solutions. All rights reserved.</p>
             <div class="footer-bottom-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Cookie Policy</a>
+                <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                <a href="#" data-i18n="footer_terms">Terms of Service</a>
+                <a href="#" data-i18n="footer_cookies">Cookie Policy</a>
             </div>
         </div>
     </footer>
 
     <script>
+        // Translations object
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_about: "About",
+                nav_testimonials: "Testimonials",
+                nav_cta: "Get Started",
+                hero_title: "Building the <span>Future</span> of Digital Innovation",
+                hero_desc: "We craft cutting-edge software solutions that transform businesses and drive growth. From enterprise applications to mobile apps, we bring your vision to life.",
+                hero_cta_primary: "Start Your Project",
+                hero_cta_secondary: "Explore Services",
+                card_fast: "Fast Delivery",
+                card_rated: "5-Star Rated",
+                stat_projects: "Projects Delivered",
+                stat_developers: "Expert Developers",
+                stat_years: "Years Experience",
+                stat_satisfaction: "Client Satisfaction",
+                services_tag: "Our Services",
+                services_title: "Comprehensive Software Solutions",
+                services_desc: "We offer end-to-end software development services tailored to your business needs",
+                service_web_title: "Web Development",
+                service_web_desc: "Custom web applications built with modern technologies like React, Angular, and Node.js for scalable performance.",
+                service_mobile_title: "Mobile Apps",
+                service_mobile_desc: "Native and cross-platform mobile applications for iOS and Android that deliver exceptional user experiences.",
+                service_cloud_title: "Cloud Solutions",
+                service_cloud_desc: "Cloud migration, infrastructure setup, and management on AWS, Azure, and Google Cloud Platform.",
+                service_api_title: "API Development",
+                service_api_desc: "RESTful and GraphQL API design and development for seamless integration between systems.",
+                service_security_title: "Cybersecurity",
+                service_security_desc: "Security audits, penetration testing, and implementation of robust security measures to protect your assets.",
+                service_ai_title: "AI & Machine Learning",
+                service_ai_desc: "Intelligent solutions powered by AI and ML to automate processes and gain valuable insights from data.",
+                about_tag: "About Us",
+                about_title: "Your Trusted Technology Partner",
+                about_p1: "Founded in 2014, TechVision Solutions has grown from a small startup to a leading software development company serving clients worldwide.",
+                about_p2: "Our team of passionate engineers, designers, and strategists work collaboratively to deliver innovative solutions that drive business growth and digital transformation.",
+                about_badge: "Years of Excellence",
+                feature_1: "Agile Development Methodology",
+                feature_2: "Dedicated Project Managers",
+                feature_3: "24/7 Support & Maintenance",
+                feature_4: "Transparent Communication",
+                feature_5: "Quality Assurance Testing",
+                about_cta: "Learn More About Us",
+                testimonials_tag: "Testimonials",
+                testimonials_title: "What Our Clients Say",
+                testimonials_desc: "Don't just take our word for it - hear from some of our satisfied clients",
+                testimonial_1: "\"TechVision transformed our legacy system into a modern, scalable platform. Their team's expertise and dedication exceeded our expectations.\"",
+                client_1_name: "John Davidson",
+                client_1_role: "CEO, FinanceFlow",
+                testimonial_2: "\"The mobile app they developed for us has received outstanding feedback from our users. Professional team and excellent communication throughout.\"",
+                client_2_name: "Sarah Mitchell",
+                client_2_role: "CTO, HealthTech Inc",
+                testimonial_3: "\"Their cloud migration service saved us 40% on infrastructure costs while improving performance. Highly recommend their expertise!\"",
+                client_3_name: "Michael Roberts",
+                client_3_role: "Director, RetailMax",
+                cta_title: "Ready to Start Your Project?",
+                cta_desc: "Let's discuss how we can help bring your ideas to life with cutting-edge technology solutions.",
+                cta_button: "Get a Free Consultation",
+                footer_brand: "Empowering businesses through innovative software solutions since 2014. Your success is our mission.",
+                footer_services: "Services",
+                footer_company: "Company",
+                footer_careers: "Careers",
+                footer_blog: "Blog",
+                footer_press: "Press Kit",
+                footer_contact: "Contact",
+                footer_contact_title: "Contact",
+                footer_address1: "123 Tech Street",
+                footer_address2: "San Francisco, CA",
+                footer_copyright: "&copy; 2024 TechVision Solutions. All rights reserved.",
+                footer_privacy: "Privacy Policy",
+                footer_terms: "Terms of Service",
+                footer_cookies: "Cookie Policy"
+            },
+            ar: {
+                nav_home: "الرئيسية",
+                nav_services: "الخدمات",
+                nav_about: "من نحن",
+                nav_testimonials: "آراء العملاء",
+                nav_cta: "ابدأ الآن",
+                hero_title: "نبني <span>مستقبل</span> الابتكار الرقمي",
+                hero_desc: "نصمم حلول برمجية متطورة تحول الأعمال وتدفع النمو. من تطبيقات المؤسسات إلى تطبيقات الجوال، نحول رؤيتك إلى واقع.",
+                hero_cta_primary: "ابدأ مشروعك",
+                hero_cta_secondary: "استكشف الخدمات",
+                card_fast: "تسليم سريع",
+                card_rated: "تقييم 5 نجوم",
+                stat_projects: "مشروع مكتمل",
+                stat_developers: "مطور خبير",
+                stat_years: "سنوات خبرة",
+                stat_satisfaction: "رضا العملاء",
+                services_tag: "خدماتنا",
+                services_title: "حلول برمجية شاملة",
+                services_desc: "نقدم خدمات تطوير برمجيات متكاملة مصممة خصيصاً لاحتياجات عملك",
+                service_web_title: "تطوير الويب",
+                service_web_desc: "تطبيقات ويب مخصصة مبنية بتقنيات حديثة مثل React و Angular و Node.js لأداء قابل للتوسع.",
+                service_mobile_title: "تطبيقات الجوال",
+                service_mobile_desc: "تطبيقات جوال أصلية وعبر المنصات لنظامي iOS و Android توفر تجارب مستخدم استثنائية.",
+                service_cloud_title: "الحلول السحابية",
+                service_cloud_desc: "الهجرة السحابية وإعداد البنية التحتية والإدارة على AWS و Azure و Google Cloud Platform.",
+                service_api_title: "تطوير واجهات البرمجة",
+                service_api_desc: "تصميم وتطوير واجهات برمجة RESTful و GraphQL للتكامل السلس بين الأنظمة.",
+                service_security_title: "الأمن السيبراني",
+                service_security_desc: "مراجعات أمنية واختبار اختراق وتنفيذ إجراءات أمنية قوية لحماية أصولك.",
+                service_ai_title: "الذكاء الاصطناعي والتعلم الآلي",
+                service_ai_desc: "حلول ذكية مدعومة بالذكاء الاصطناعي والتعلم الآلي لأتمتة العمليات والحصول على رؤى قيمة من البيانات.",
+                about_tag: "من نحن",
+                about_title: "شريكك التقني الموثوق",
+                about_p1: "تأسست TechVision Solutions عام 2014، ونمت من شركة ناشئة صغيرة إلى شركة رائدة في تطوير البرمجيات تخدم عملاء حول العالم.",
+                about_p2: "فريقنا من المهندسين والمصممين والاستراتيجيين الشغوفين يعملون بشكل تعاوني لتقديم حلول مبتكرة تدفع نمو الأعمال والتحول الرقمي.",
+                about_badge: "سنوات من التميز",
+                feature_1: "منهجية التطوير الرشيقة",
+                feature_2: "مديرو مشاريع مخصصون",
+                feature_3: "دعم وصيانة على مدار الساعة",
+                feature_4: "تواصل شفاف",
+                feature_5: "اختبار ضمان الجودة",
+                about_cta: "اعرف المزيد عنا",
+                testimonials_tag: "آراء العملاء",
+                testimonials_title: "ماذا يقول عملاؤنا",
+                testimonials_desc: "لا تأخذ كلامنا فقط - استمع لبعض عملائنا الراضين",
+                testimonial_1: "\"حولت TechVision نظامنا القديم إلى منصة حديثة وقابلة للتوسع. خبرة فريقهم وتفانيهم تجاوزا توقعاتنا.\"",
+                client_1_name: "جون ديفيدسون",
+                client_1_role: "الرئيس التنفيذي، FinanceFlow",
+                testimonial_2: "\"تطبيق الجوال الذي طوروه لنا حصل على ملاحظات متميزة من مستخدمينا. فريق محترف وتواصل ممتاز طوال المشروع.\"",
+                client_2_name: "سارة ميتشل",
+                client_2_role: "مديرة التقنية، HealthTech Inc",
+                testimonial_3: "\"خدمة الهجرة السحابية وفرت علينا 40% من تكاليف البنية التحتية مع تحسين الأداء. أوصي بشدة بخبرتهم!\"",
+                client_3_name: "مايكل روبرتس",
+                client_3_role: "المدير، RetailMax",
+                cta_title: "جاهز لبدء مشروعك؟",
+                cta_desc: "دعنا نناقش كيف يمكننا المساعدة في تحويل أفكارك إلى واقع باستخدام حلول تقنية متطورة.",
+                cta_button: "احصل على استشارة مجانية",
+                footer_brand: "تمكين الشركات من خلال حلول برمجية مبتكرة منذ 2014. نجاحك هو مهمتنا.",
+                footer_services: "الخدمات",
+                footer_company: "الشركة",
+                footer_careers: "الوظائف",
+                footer_blog: "المدونة",
+                footer_press: "مجموعة الصحافة",
+                footer_contact: "اتصل بنا",
+                footer_contact_title: "اتصل",
+                footer_address1: "123 شارع التكنولوجيا",
+                footer_address2: "سان فرانسيسكو، كاليفورنيا",
+                footer_copyright: "&copy; 2024 TechVision Solutions. جميع الحقوق محفوظة.",
+                footer_privacy: "سياسة الخصوصية",
+                footer_terms: "شروط الخدمة",
+                footer_cookies: "سياسة ملفات تعريف الارتباط"
+            }
+        };
+
+        // Current language
+        let currentLang = 'en';
+
+        // Language toggle function
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update button
+            document.getElementById('currentLangIcon').textContent = currentLang === 'en' ? '🇺🇸' : '🇸🇦';
+            document.getElementById('currentLangText').textContent = currentLang === 'en' ? 'EN' : 'AR';
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (element.tagName === 'BLOCKQUOTE') {
+                        element.textContent = translations[currentLang][key].replace(/"/g, '');
+                    } else {
+                        element.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+
+            // Save preference
+            localStorage.setItem('preferredLang', currentLang);
+        }
+
+        // Load saved language preference
+        function loadLanguagePreference() {
+            const savedLang = localStorage.getItem('preferredLang') || 'en';
+            if (savedLang === 'ar') {
+                currentLang = 'ar';
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+                document.getElementById('currentLangIcon').textContent = '🇸🇦';
+                document.getElementById('currentLangText').textContent = 'AR';
+                
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (translations['ar'][key]) {
+                        if (element.tagName === 'BLOCKQUOTE') {
+                            element.textContent = translations['ar'][key].replace(/"/g, '');
+                        } else {
+                            element.innerHTML = translations['ar'][key];
+                        }
+                    }
+                });
+            }
+        }
+
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
@@ -983,6 +1246,12 @@
                 navLinks.classList.remove('active');
             });
         });
+
+        // Language toggle event listener
+        document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+
+        // Load language preference on page load
+        loadLanguagePreference();
 
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
